@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-ORIGIN = "https://neuraldata-agentos-3-studio.rayan-9480.chatgpt.site"
+ORIGIN = "https://neuraldata-agentos.vercel.app"
 ASSETS = (
     "NOTICES.txt", "ort-wasm-simd-threaded.jsep.mjs",
     "ort-wasm-simd-threaded.jsep.wasm", "transformers.min.js", "worker.js",

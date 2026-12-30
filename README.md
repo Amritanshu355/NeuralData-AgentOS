@@ -1,12 +1,14 @@
 # NeuralData AgentOS 5.0
 
+**[Launch AgentOS](https://neuraldata-agentos.vercel.app/)** · [Try Python Lab](https://neuraldata-agentos.vercel.app/#python-lab)
+
 **Public beta.** The default server shares a single workspace without sign-in. Keep it on localhost. See the [deployment checklist](SECURITY.md) before enabling remote access.
 
-Manage a team of agents from one chat. The browser app opens in Auto Free. Cloud models run on remote hardware, so the browser needs internet access but no model files, GPU, API key or installed app. [Open the public browser app](https://neuraldata-agentos-3-studio.rayan-9480.chatgpt.site/). Anyone with the URL can use the browser edition without a ChatGPT account. The site opens directly to the Command center. The first cloud prompt asks for permission to send the conversation to the model provider.
+Manage a team of agents from one chat. The browser app opens in Auto Free. Cloud models run on remote hardware, so the browser needs internet access but no model files, GPU, API key or installed app. Anyone with the link can use the browser edition without signing in. The site opens directly to the Command center. The first cloud prompt asks for permission to send the conversation to the model provider.
 
 ## New in 5.0
 
-- [Python Lab](https://neuraldata-agentos-3-studio.rayan-9480.chatgpt.site/#python-lab) runs Python 3.12 locally in a disposable browser worker. Choose an example, open a .py file or enter a script. Press **Run Python** or Ctrl/⌘ + Enter. Use **Stop**, **Copy** and **Save .py** as needed. Save before reloading.
+- [Python Lab](https://neuraldata-agentos.vercel.app/#python-lab) runs Python 3.12 locally in a disposable browser worker. Choose an example, open a .py file or enter a script. Press **Run Python** or Ctrl/⌘ + Enter. Use **Stop**, **Copy** and **Save .py** as needed. Save before reloading.
 - **Ask AI for a script** opens an editable prompt in the Command Center. This action does not attach your script. For a public example, send the supplied task. When the reply contains a complete Python code block, choose **Review in Python lab**, inspect the draft, then press **Run Python**. The action is available for fenced code in completed agent outputs too. Generated code never runs automatically.
 - Turn on **Parallel · 2** in Workflow or select the parallel option when confirming a cloud run. The scheduler starts at most two independent cloud requests at a time, waits for each dependency and skips steps with missing inputs. Unrelated branches can finish if one fails. Leave this off on shared or rate-limited networks.
 - The execution viewer opens the last agent when you select a run. **Delete run** confirms before removing stored output. This action cannot recall data sent to remote providers, clear existing chat messages or remove downloaded reports. If browser storage fills up, check the event log and export your result before closing the tab.
