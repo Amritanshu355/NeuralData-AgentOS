@@ -1,0 +1,31 @@
+name: Check public site integrity
+on:
+  schedule:
+    - cron: '17 6,12,18 * * *'
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-security.yml'
+      - 'tests/check_deployment.py'
+permissions:
+  contents: read
+jobs:
+  integrity:
+    if: github.repository == 'Amritanshu355/NeuralData-AgentOS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Compare Vercel production with the public release
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != schedule || "$SCHEDULE" == '17 0 * * *' ]]; then
+            python3 tests/check_deployment.py --full
+          else
+            python3 tests/check_deployment.py
+          fi
