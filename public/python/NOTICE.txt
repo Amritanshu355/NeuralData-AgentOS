@@ -1,0 +1,7 @@
+Python Lab uses unmodified Pyodide 0.27.7 runtime assets from the npm pyodide distribution.
+Pyodide contributors, Mozilla Public License 2.0. See LICENSE-MPL.txt.
+Source code and build recipes: https://github.com/pyodide/pyodide/tree/0.27.7
+CPython 3.12.7 and standard library, Python Software Foundation. See LICENSE-PYTHON.txt.
+Source: https://github.com/python/cpython/tree/v3.12.7
+The lockfile describes optional packages. Those packages are not installed by this application.
+runner.js is part of NeuralData AgentOS and is released under MIT.

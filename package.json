@@ -1,0 +1,31 @@
+{
+  "name": "neuraldata-agentos",
+  "version": "5.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "build:browser": "node tests/build-preview.mjs",
+    "test": "node tests/commands.mjs && node tests/planner.mjs && node tests/device.mjs && node tests/cloud.mjs && node tests/cloud-graph.mjs && node tests/lab.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.3.6",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "esbuild": "0.28.2",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT",
+  "overrides": {
+    "postcss": "^8.5.23"
+  }
+}

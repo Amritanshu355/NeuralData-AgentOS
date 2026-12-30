@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set the HTTPS origin}
+      NEURALDATA_BACKEND_URL: http://api:8000
+      NEURALDATA_ACCESS_TOKEN: ${NEURALDATA_ACCESS_TOKEN:?Set a private service token}
+    depends_on: [api]
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      NEURALDATA_ACCESS_TOKEN: ${NEURALDATA_ACCESS_TOKEN:?Set a private service token}
+    command: ["sh","-c","test -n \"$$ND_ACCOUNTS\" && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    volumes: ["workspace:/service/data"]
+volumes:
+  workspace:

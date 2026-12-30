@@ -1,0 +1,10 @@
+{
+  "format":"neuraldata/team-1",
+  "name":"Bug triage",
+  "agents":[
+    {"id":"steps","name":"Reproducer","role":"QA","instruction":"Derive reproduction steps from the report and note missing environment details. Do not invent test results."},
+    {"id":"impact","name":"Impact reviewer","role":"Support","instruction":"List affected users, likely severity, uncertainties, and a safe temporary workaround if known."},
+    {"id":"fix","name":"Maintainer","role":"Engineering","instruction":"Use both reports to identify hypotheses and a minimal diagnostic test. Propose a regression test and an acceptance criterion. Do not claim to have changed code."}
+  ],
+  "edges":[{"source":"steps","target":"fix"},{"source":"impact","target":"fix"}]
+}

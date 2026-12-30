@@ -1,0 +1,11 @@
+{
+  "format": "neuraldata/team-1",
+  "name": "Launch review",
+  "agents": [
+    {"id":"baseline","name":"Evidence desk","role":"Fact checking","instruction":"Extract measurable claims from the brief. Separate facts from assumptions. List missing evidence."},
+    {"id":"champion","name":"Customer advocate","role":"Customer value","instruction":"Use the evidence to identify who benefits and why. Propose a measurable success criterion."},
+    {"id":"dissent","name":"Red team","role":"Independent challenge","instruction":"Name a plausible reason the idea fails. Give a disconfirming observation and a condition to stop."},
+    {"id":"trial","name":"Trial designer","role":"Product experiment","instruction":"Design a reversible trial using both views. Include the unresolved disagreement, a comparison group, success criterion, stopping condition and a decision date."}
+  ],
+  "edges":[{"source":"baseline","target":"champion"},{"source":"baseline","target":"dissent"},{"source":"champion","target":"trial"},{"source":"dissent","target":"trial"}]
+}
